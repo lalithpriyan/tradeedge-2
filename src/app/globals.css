@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f6f7;
+  --surface: #ffffff;
+  --surface-2: #f1f1f3;
+  --sidebar: #fbfbfc;
+  --border: #e6e6ea;
+  --border-strong: #d4d4da;
+  --foreground: #17171c;
+  --muted-foreground: #5f5f6b;
+  --faint-foreground: #9494a1;
+
+  --primary: #5b5bd6;
+  --primary-soft: rgba(91, 91, 214, 0.09);
+  --primary-glow: rgba(91, 91, 214, 0.22);
+  --on-primary: #ffffff;
+
+  --profit: #0f7b45;
+  --profit-soft: rgba(15, 123, 69, 0.08);
+  --loss: #c73a3a;
+  --loss-soft: rgba(199, 58, 58, 0.07);
+  --breakeven: #a16207;
+
+  /* Legacy accent slots — intentionally desaturated to near-neutrals.
+     Meaningful color is reserved for P&L and the single primary accent. */
+  --blue: #52526b;
+  --cyan: #52526b;
+  --amber: #a16207;
+  --pink: #52526b;
+  --teal: #52526b;
+
+  --ring: #5b5bd6;
+  --chart-grid: #ebebee;
+  --scrollbar: #cfcfd6;
+}
+
+.dark {
+  --background: #09090b;
+  --surface: #101014;
+  --surface-2: #16161c;
+  --sidebar: #0c0c0f;
+  --border: #1e1e26;
+  --border-strong: #2c2c38;
+  --foreground: #ededf0;
+  --muted-foreground: #9b9ba7;
+  --faint-foreground: #5d5d6b;
+
+  --primary: #7c7cf2;
+  --primary-soft: rgba(124, 124, 242, 0.1);
+  --primary-glow: rgba(124, 124, 242, 0.25);
+  --on-primary: #ffffff;
+
+  --profit: #3fdd8c;
+  --profit-soft: rgba(63, 221, 140, 0.08);
+  --loss: #f26d6d;
+  --loss-soft: rgba(242, 109, 109, 0.08);
+  --breakeven: #d3a13c;
+
+  --blue: #a3a3b8;
+  --cyan: #a3a3b8;
+  --amber: #d3a13c;
+  --pink: #a3a3b8;
+  --teal: #a3a3b8;
+
+  --ring: #7c7cf2;
+  --chart-grid: #17171d;
+  --scrollbar: #2c2c38;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sidebar: var(--sidebar);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint-foreground: var(--faint-foreground);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-profit: var(--profit);
+  --color-profit-soft: var(--profit-soft);
+  --color-loss: var(--loss);
+  --color-loss-soft: var(--loss-soft);
+  --color-breakeven: var(--breakeven);
+  --color-blue: var(--blue);
+  --color-cyan: var(--cyan);
+  --color-amber: var(--amber);
+  --color-pink: var(--pink);
+  --color-teal: var(--teal);
+  --color-ring: var(--ring);
+  --color-chart-grid: var(--chart-grid);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-card: 0.75rem;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Slim, refined scrollbars (WebKit) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* All numerals are tabular mono — the terminal signature */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Uppercase micro-label */
+.label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint-foreground);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.card-hover {
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.card-hover:hover {
+  border-color: var(--border-strong);
+  background-color: color-mix(in srgb, var(--primary) 3%, var(--surface));
+  box-shadow: 0 4px 18px -8px rgba(0, 0, 0, 0.25);
+}
+
+/* The one deliberate glow, used sparingly */
+.glow-primary {
+  box-shadow: 0 0 0 1px var(--primary-glow);
+}
+
+.text-gradient {
+  color: var(--primary);
+  background: none;
+}
+
+::selection {
+  background: var(--primary-glow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.3s ease-out both;
+}
+
+/* Charts: never show focus outlines on chart surfaces, keep tooltips above visuals */
+.recharts-wrapper,
+.recharts-wrapper svg,
+.recharts-surface {
+  outline: none !important;
+}
+.recharts-tooltip-wrapper {
+  z-index: 50;
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0.4; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.slide-in-right { animation: slide-in-right 0.22s ease-out both; }
+
+/* Rule move animation */
+@keyframes rule-moved {
+  0% {
+    transform: scale(0.98);
+    background-color: var(--primary-soft);
+  }
+  100% {
+    transform: scale(1);
+    background-color: transparent;
+  }
+}
+.rule-moved {
+  animation: rule-moved 0.45s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
